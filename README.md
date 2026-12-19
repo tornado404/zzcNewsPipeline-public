@@ -1,5 +1,7 @@
 # zzcNewsPipeline
 
+**安装公开试用版 / Install the public preview:** [中文安装教程](docs/install/README.md) · [English installation guide](docs/install/README.en.md)
+
 ## 8.6 秒预览
 
 https://github.com/user-attachments/assets/4a2302ca-d476-40e0-9131-6fa6010a6533
@@ -20,7 +22,7 @@ https://github.com/user-attachments/assets/4a2302ca-d476-40e0-9131-6fa6010a6533
 
 ## 1.0.0-rc.2 安装与启动
 
-这是公开试用版，建议先从下方「源码运行」开始。若使用自行构建的安装包，先在安装包目录运行 `shasum -a 256 -c SHA256SUMS` 核对三个包。macOS 包仅本机签名，未公证，如被 Gatekeeper 拦截请用下方插件方式。也可以把同一插件安装进现有 DSH Web profile。两种方式共用稿件和扩展授权。当前验证环境为 Apple Silicon 和 DeepSeek Harness 0.2.2-rc.1。
+公开试用版提供现成安装包，无需先从源码构建。请从[安装教程](docs/install/README.md)下载同一 Release 的文件，在安装包目录运行 `shasum -a 256 -c SHA256SUMS` 核对三个包。macOS 包仅本机签名，未公证，如被 Gatekeeper 拦截请用下方插件方式。也可以把同一插件安装进现有 DSH Web profile。两种方式共用稿件和扩展授权。当前验证环境为 Apple Silicon 和 DeepSeek Harness 0.2.2-rc.1。
 
 ### 方式一 · 双击启动
 

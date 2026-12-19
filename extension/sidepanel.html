@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>文章素材</title>
+  <link rel="stylesheet" href="sidepanel.css">
+  <script src="sidepanel.js" defer></script>
+</head>
+<body>
+  <header><h1>文章素材</h1><p>选中文字，右键加入选题。也可以采集 X 原帖和评论。</p></header>
+  <section>
+    <h2>本地工作台</h2>
+    <p id="connection" role="status">正在检查连接…</p>
+    <a id="open" href="#" target="_blank" rel="noopener">打开工作台</a>
+    <button id="refresh">检查连接</button>
+    <details id="settings">
+      <summary>连接设置</summary>
+      <label>服务地址<input id="origin" value="http://127.0.0.1:3088"></label>
+      <label>配对码<input id="code" autocomplete="off" placeholder="在工作台点击「连接浏览器扩展」"></label>
+      <button id="pair">连接</button><button id="disconnect">断开此浏览器</button>
+    </details>
+  </section>
+  <section>
+    <h2>当前选题</h2>
+    <button id="captureX">采集当前 X 页面</button>
+    <button id="captureVideo">原帖 → 视频选题</button>
+    <div id="videoTask"></div>
+    <div id="excerpts"></div>
+    <p id="pending"></p>
+    <button id="send" disabled>确认素材并生成角度</button>
+    <button id="cancel" hidden>取消等待</button>
+  </section>
+  <section><h2>创作任务</h2><div id="task"></div></section>
+  <p id="message" role="alert"></p>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "name": "zzc-news-pipeline",
+  "version": "1.0.0-rc.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/start-workbench.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser-flow.mjs",
+    "test:browser:existing": "node test/existing-browser-flow.mjs",
+    "test:video-browser": "node test/video-browser-flow.mjs",
+    "release": "node scripts/release.mjs",
+    "test:plugin": "node test/launcher-upgrade.mjs && node test/plugin-flow.mjs",
+    "import:local": "node scripts/import-local.mjs",
+    "test:agents": "node test/agent-flow.mjs",
+    "test:candidate": "node test/agent-flow.mjs --candidate"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "diff": "8.0.4",
+    "franc-min": "6.2.0",
+    "jpeg-js": "0.4.4",
+    "markdown-it": "14.3.3",
+    "playwright-core": "1.65.2",
+    "pngjs": "7.0.0",
+    "proper-lockfile": "4.1.2",
+    "yaml": "^2.9.1"
+  },
+  "description": "DSH 文章工作台 · 素材采集、图文创作与分发",
+  "main": "./dsh/plugin.mjs",
+  "files": [
+    "cordis.patch.yml",
+    "dsh",
+    "docs/xiaohongshu-publishing.md",
+    "src",
+    "scripts/start-workbench.mjs",
+    "skills/zzc-news-install/SKILL.md",
+    "scripts/import-local.mjs",
+    "scripts/video-asr-faster-whisper.py"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

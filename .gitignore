@@ -1,0 +1,8 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+/.local/
+/.video_agent/
+/out/
+node_modules/

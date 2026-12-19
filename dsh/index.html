@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>文章工作台 · DSH</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="wordmark" href="./" aria-label="文章工作台首页"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4h9l3 3v13H6zM9 10h6m-6 4h6m-6 3h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>文章工作台</strong></a>
+      <div class="masthead-tools">
+        <button id="models">模型设置</button>
+        <details id="workbenchSettings" class="settings-menu">
+          <summary>更多设置 <span aria-hidden="true">⌄</span></summary>
+          <div class="settings-popover">
+            <span>创作设置</span><button id="platformEditorial">平台风格</button><button id="agents">子 Agent</button>
+            <span>账号与连接</span><button id="pairExtension">连接浏览器扩展</button><button id="account">头条账号</button><button id="xAccount">X 账号</button><button id="xhsAccount">小红书账号</button>
+            <a href="/">返回 DeepSeek Harness</a>
+          </div>
+        </details>
+      </div>
+    </header>
+    <main>
+      <aside class="library-rail" aria-label="稿件库">
+        <div class="shelf">
+          <div class="shelf-heading"><h2>稿件库</h2><span id="libraryCount" class="count" hidden></span></div>
+          <label class="upload primary"><span aria-hidden="true">＋</span> 导入 Word<input id="upload" type="file" accept=".docx" aria-label="导入 Word" /></label>
+          <button id="newVideo">新建视频选题</button>
+        </div>
+        <nav id="list" aria-label="稿件列表"></nav>
+        <figure class="editorial-landscape" aria-hidden="true">
+          <svg viewBox="0 0 280 260" fill="none">
+            <defs>
+              <linearGradient id="plinth-top" x1="43" y1="130" x2="232" y2="205" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fffdf2"/><stop offset="1" stop-color="#ebe5d7"/>
+              </linearGradient>
+              <linearGradient id="arch-front" x1="120" y1="82" x2="187" y2="163" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f8f4e9"/><stop offset="1" stop-color="#cdc5b3"/>
+              </linearGradient>
+              <linearGradient id="plaster-tower" x1="59" y1="96" x2="155" y2="180" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fbfaf4"/><stop offset="1" stop-color="#cac6b9"/>
+              </linearGradient>
+              <filter id="land-shadow" x="-30%" y="-100%" width="160%" height="300%">
+                <feGaussianBlur stdDeviation="9"/>
+              </filter>
+            </defs>
+            <circle cx="199" cy="68" r="45" fill="#f0ebde"/>
+            <path d="M154 68a45 45 0 0 1 45-45" stroke="#fffdf5" stroke-width="1.4" stroke-linecap="round"/>
+            <ellipse cx="140" cy="211" rx="103" ry="25" fill="#625a4a" opacity=".21" filter="url(#land-shadow)"/>
+            <path d="M36 175 Q36 169 45 164 L127 121 Q134 117 142 120 L233 158 Q245 162 245 172 L244 188 Q244 194 236 199 L153 238 Q145 242 133 238 L47 201 Q36 196 36 188Z" fill="#d6cfbe"/>
+            <path d="M142 209 L142 239 Q150 241 158 236 L235 199 Q244 194 244 188 L245 171Z" fill="#bdb4a3"/>
+            <path d="M42 166 L127 121 Q134 117 142 120 L234 159 Q248 165 240 173 L156 214 Q146 220 135 215 L45 178 Q32 173 42 166Z" fill="url(#plinth-top)"/>
+            <path d="M52 175 118 209Q135 219 153 216L237 176" stroke="#fffdf3" stroke-opacity=".78" stroke-width="2" stroke-linecap="round"/>
+            <path d="M65 167 L110 142 L161 164 L116 190Z" fill="#7d7261" opacity=".18"/>
+            <path d="M70 131 L113 111 L151 127 L151 158 Q151 165 145 168 L110 186 Q106 188 102 186 L74 174 Q69 172 69 166Z" fill="url(#plaster-tower)"/>
+            <path d="M104 146 L151 127 L151 157 Q151 164 145 168 L110 186 Q106 188 102 185Z" fill="#c0b8a8"/>
+            <path d="M70 128 L108 110 Q112 108 116 110 L148 123 Q155 126 148 129 L110 146 Q105 149 100 147 L73 135 Q66 132 70 128Z" fill="#fffdf6"/>
+            <path d="M71 135 100 147Q105 149 110 146L148 129" stroke="#fffef9" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M95 141 111 133 124 139 109 148 109 155 99 160 99 166 89 171 89 177 80 181 66 175 66 169 77 163 77 157 87 152 87 146Z" fill="#cfc6b4" stroke="#d9d1c0" stroke-linejoin="round"/>
+            <path d="M66 169 77 163 89 171 80 176ZM77 157 87 152 99 160 89 165ZM87 146 100 140 111 148 99 154ZM100 140 111 133 124 139 111 147Z" fill="#fffaf0"/>
+            <path d="M117 168 L163 143 L204 159 L157 187Z" fill="#787061" opacity=".22"/>
+            <path d="M187 161 L209 149 L209 115 C209 92 195 73 174 67 C166 65 161 65 154 69 L135 79 L151 90 L165 142Z" fill="#b5aa98"/>
+            <path d="M137 174 L160 161 L160 127 C160 116 163 110 170 107 L150 96 L136 121Z" fill="#a89e8e"/>
+            <path d="M116 167 L116 124 C116 91 133 74 153 78 C175 82 191 105 191 131 L191 163 L172 174 L172 132 C172 118 164 105 154 102 C144 99 136 109 136 124 L136 175Z" fill="url(#arch-front)" stroke="#fbf7ed" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M143 202 L184 181 L202 186 L202 190 L160 210Z" fill="#b5ad99" opacity=".5"/>
+            <path d="M143 196 L164 186 L163 179 L179 171 L180 166 L193 160 L205 166 L205 175 L164 199Z" fill="#e2dbcc"/>
+            <path d="M143 196 L163 186 L173 191 L153 201Z M163 179 L178 172 L188 177 L173 184Z M180 166 L193 160 L204 166 L190 172Z" fill="#fffdf3"/>
+            <ellipse cx="91" cy="180" rx="10" ry="4" fill="#777062" opacity=".21"/>
+            <path d="M83 174 C83 168 86 164 91 164 C96 164 99 168 99 174 C99 180 83 180 83 174Z" fill="#cecfc0"/>
+            <circle cx="89" cy="169" r="3" fill="#edeee3"/>
+          </svg>
+        </figure>
+        <p class="library-foot"><a href="https://mp.toutiao.com/profile_v4/manage/content/all" target="_blank" rel="noopener noreferrer">管理头条视频 ↗</a></p>
+      </aside>
+      <section class="workspace" aria-label="当前稿件">
+        <div role="status" id="notice"></div>
+        <div id="article"></div>
+      </section>
+    </main>
+    <dialog id="modelsDialog" aria-labelledby="modelsTitle">
+      <h2 id="modelsTitle">模型设置</h2>
+      <p class="muted">文本与生图独立保存。设置密钥后优先用于下次任务；未设置时使用现有 DSH 配置。</p>
+      <div class="model-settings-grid"></div>
+      <p role="status" data-model-status></p>
+      <div class="buttons"><button type="button" data-close-models>关闭</button></div>
+    </dialog>
+    <dialog id="platformEditorialDialog" aria-labelledby="platformEditorialTitle">
+      <h2 id="platformEditorialTitle">平台风格</h2>
+      <p class="muted">每个平台单独保存。下次写稿、打回调整时生效；单独换首图只用该平台的配图提示。不会修改现有稿件或发布。</p>
+      <div class="platform-editorial-content"></div>
+      <p role="status" data-editorial-status></p>
+      <div class="buttons"><button type="button" data-close-editorial>关闭</button></div>
+    </dialog>
+    <dialog id="agentsDialog">
+      <h2>子 Agent 设置</h2>
+      <label>动作 <select id="agentAction"><option value="default">全局默认</option><option value="angles">选题</option><option value="generate">写稿</option><option value="revise">润色 / 改稿</option></select></label>
+      <p id="agentEffective"></p>
+      <label>DSH profile <select id="agentProfile"></select></label>
+      <label>模型路由 <select id="agentRoute"></select></label>
+      <p>在宿主 profile 的 llm-pi-ai 中配置路由。若「模型设置」启用了文本模型，会优先使用该模型。</p>
+      <div class="buttons"><button id="agentSave" disabled>保存绑定</button><button id="agentProbe" disabled>测试一次连接</button><button id="agentClose">关闭</button></div>
+      <p role="status" id="agentStatus"></p>
+    </dialog>
+    <dialog id="videoDialog"><h2>新建视频选题</h2><div id="videoInputs"></div><button id="closeVideo">关闭</button></dialog>
+    <dialog id="pairDialog"><h2>连接浏览器扩展</h2><p>在 Chrome 或 Ego Lite 的文章素材扩展中输入此码，五分钟内有效。每个浏览器单独配对，重启后自动连接。要单独解除授权，请在对应浏览器的扩展中操作。</p><code id="pairCode"></code><div class="buttons"><button id="revokeExtension">解除所有扩展连接</button><button id="closePair">关闭</button></div></dialog><dialog id="accountDialog">
+      <h2 id="accountHeading">头条账号</h2>
+      <p id="accountState"></p>
+      <p class="muted" id="accountHint">可在当前浏览器另开头条编辑器标签页，保留工作台。打开编辑器不会填写或提交稿件。</p>
+      <div class="buttons">
+        <a id="x-editor" href="https://x.com/compose/articles" target="_blank" rel="noopener noreferrer" hidden>打开 X Articles</a>
+        <a id="xhs-editor" href="https://creator.xiaohongshu.com/publish/publish?source=official&amp;target=image" target="_blank" rel="noopener noreferrer" hidden>打开小红书创作平台</a>
+        <a id="ego-editor" href="https://mp.toutiao.com/profile_v4/graphic/publish" target="_blank" rel="noopener noreferrer">在新标签页打开头条编辑器</a>
+        <a id="login" href="https://mp.toutiao.com/profile_v4/index">在当前标签页打开头条创作中心</a>
+        <button id="check">检查登录状态</button
+        ><button id="close">关闭</button>
+      </div>
+    </dialog>
+  </body>
+</html>

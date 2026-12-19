@@ -1,11 +1,10 @@
 # zzcNewsPipeline
 
-## 50 秒演示
+## 8.6 秒预览
 
-[![点击在 YouTube 播放文章工作台演示](docs/media/workbench-demo.jpg)](https://www.youtube.com/shorts/Eq8Sx3DZHTg)
+https://github.com/user-attachments/assets/4a2302ca-d476-40e0-9131-6fa6010a6533
 
-[▶ 在 YouTube 观看（50 秒）](https://www.youtube.com/shorts/Eq8Sx3DZHTg)。先看同一个选题在小红书、头条和 X 的真实成品，再看如何导入素材、审稿修改、切换平台版本并确认发布。操作段为演示，不会再次发布这些文章。
-
+同一个选题在小红书、头条和 X 的三种成品。想看导入、审稿和多平台发布的流程？[在 YouTube 看 50 秒完整版](https://www.youtube.com/shorts/Eq8Sx3DZHTg)。
 
 项目目标是做一款**基于 DeepSeek Harness（DSH）Agent 的浏览器 AI 内容创作与分发助手**。用户在 Chrome 或 Ego Lite 中收集素材、审阅图文、确认发布。内容创作能力以 DSH 插件交付，复用宿主持续演进的 Agent、工具和上下文管理能力。
 
